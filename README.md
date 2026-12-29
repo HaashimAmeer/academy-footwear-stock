@@ -1,103 +1,106 @@
-# Academy footwear stock, 10 stores
+# Academy footwear stock at 10 stores
 
-How many units of each shoe and size are in stock at 10 Academy Sports + Outdoors stores, collected through String's fetch API. Standard-library Python, nothing to install.
+This counts how many units of each shoe, in every size, are in stock at 10 Academy Sports + Outdoors stores. I collected it through String's fetch API on the night of December 28, 2026.
 
-Store lists were read on the morning of 28 December 2026. Units were counted from about 10 pm that night to 2 am.
+## The short version
 
-To browse the data, download `site/index.html` and open it in a browser. Pick a store or a shoe to see its units, or open "Can I trust this?" for the limits. It is one file and works offline.
+- **What I counted:** 129,355 units across 1,782 different shoes. That's every shoe on each store's main list, in every size.
+- **Is it efficient?** Partly. One call returns 29 shoes when I'm listing them, but stock takes one call per shoe per store. A full count costs about $22, and tracking 80% of the units would cost about $10 a day.
+- **Is the site hiding shoes?** Yes. Its pages only show 82% of the shoes it says these stores have, and some of the missing ones really are in stock.
+- **Units sold:** not yet, since that needs at least two days of counts and I have one.
 
-## Results
+**To look through the data**, download `site/index.html` and open it in a browser. You can pick a store or search for a shoe, and it works offline.
 
-**129,355 units in store, across 1,782 different shoes.** Every shoe on each store's main list was counted, all sizes: 9,086 shoe/store pairs.
+## What's in each store
 
-| Store | Shoes counted | Units in store | Units of the 341 shoes sold at all 10 |
+| Store | Shoes | Units in store | Units of the 341 shoes all 10 stores list |
 |---|---|---|---|
-| 33 Katy, TX | 1,172 | 20,825 | 9,655 |
-| 101 Orange Park, FL | 1,066 | 14,612 | 7,941 |
-| 28 Hixson, TN | 958 | 14,584 | 8,642 |
-| 144 Hickory, NC | 968 | 13,301 | 7,580 |
-| 93 Little Rock, AR | 882 | 13,117 | 8,431 |
-| 107 Snellville, GA | 896 | 12,255 | 7,461 |
-| 162 Auburn, AL | 964 | 12,188 | 7,193 |
-| 281 Manhattan, KS | 814 | 11,008 | 7,322 |
-| 271 Enid, OK | 756 | 9,857 | 6,564 |
-| 344 Peoria, IL | 610 | 7,608 | 5,530 |
+| Katy, TX (33) | 1,172 | 20,825 | 9,655 |
+| Orange Park, FL (101) | 1,066 | 14,612 | 7,941 |
+| Hixson, TN (28) | 958 | 14,584 | 8,642 |
+| Hickory, NC (144) | 968 | 13,301 | 7,580 |
+| Little Rock, AR (93) | 882 | 13,117 | 8,431 |
+| Snellville, GA (107) | 896 | 12,255 | 7,461 |
+| Auburn, AL (162) | 964 | 12,188 | 7,193 |
+| Manhattan, KS (281) | 814 | 11,008 | 7,322 |
+| Enid, OK (271) | 756 | 9,857 | 6,564 |
+| Peoria, IL (344) | 610 | 7,608 | 5,530 |
 
-- Use the last column to compare stores fairly: it is the same shoes everywhere.
-- 83% of sizes in stock have only 1 or 2 units.
-- The 10 stores were chosen for variety (10 states, big-city suburbs and smaller towns). They do not represent the whole chain.
-- **These totals are probably low.** The main lists showed 9,086 of the 11,016 shoes the site says these stores have (82%). See "Coverage".
+The last column is the fairest way to compare stores, since it's the same shoes everywhere.
 
-## Three things that would have made the data wrong
+I picked the 10 stores for variety - 10 different states, with a mix of big-city suburbs and smaller towns. They don't represent the whole chain, so I wouldn't use them to say how Academy is doing nationwide.
 
-**1. Warehouse stock looks like store stock.** The stock call puts both in the same field, told apart only by `storeInvType`:
+## Is it efficient?
 
-| Label | Meaning | Counted as in store |
-|---|---|---|
-| `BOPIS` | In the store, can be ordered for pickup | Yes |
-| `LSI` | In the store, no pickup option | Yes |
-| `STS` | Ship-to-store: a pool many stores can order from | No, kept in its own column |
-
-The same 356 units of one size came back for three stores. Across the full count, 70% of the units reported were `STS`. Mixed in, warehouse movements would look like store sales. The label meanings are inferred from the replies, not from Academy's documentation.
-
-**2. The site hides shoes from its own store list.** Katy's list says 1,409 shoes but its pages show about 1,170. A normal browser shows the same kind of gap.
-
-**3. Blank does not mean zero.** When the site gives no number, the row stays blank. It could be sold out or never carried.
-
-## Coverage
-
-How do we know nothing is missing? Each list is checked against the site's own total and its per-brand counts, and `audit` asks for stock on shoes a store did *not* list. Something is missing, and this is what we know about it:
-
-- **Audit:** of 60 shoes their store did not list, 8 had units in store. All 8 were among the 30 that most other stores carry; none were among the 30 random ones.
-- **Hidden-shoe check:** we then asked about every shoe that nine stores list and the tenth does not. **47 of 146 had units in store, 794 units in all.** Peoria had the most cases: 20 of 68, 282 units. This was run just after the full count, in the early hours of 29 December, and is kept in `hidden.csv.gz`, separate from the 129,355 total.
-- **A second list** (`inventory_lsi`) recovers more shoes. With 41 more from category pages at Katy, it added 1,371 shoe/store pairs at five stores, bringing those stores to within 8 to 46 shoes of the site's brand counts. We counted a sample of 39 of the added pairs and 29 had no units, so the rest were left uncounted to save credit.
-- **Peoria, Manhattan, Enid, Orange Park, Hickory** were not read from the second list, and are 134 to 205 shoes short. The site began refusing requests after about 30 quick pages. The collector now waits between requests and stops after repeated refusals.
-- **Reliability:** all 9,125 stock calls succeeded, and 99.9% of listed sizes came back.
-
-### Why are shoes missing?
-
-The site does not say, but the evidence points to shoes being dropped after they are counted. Water Shoes at Katy is the clearest case: the site counted 9, the single page held 6 with no ads, and reloading gave the same 6. Its brand counts showed one HEYDUDE, one Magellan Outdoors and one SKECHERS missing. Every page of the main lists was read, so this is not a paging error.
-
-Likely reasons, best supported first. These are inferences, not confirmed:
-
-1. **Shoes are removed after the search counts them**, perhaps because they cannot be ordered for pickup or have incomplete data. This best fits pages that come back short.
-2. **The count is out of date** and still includes shoes that recently sold out. This could explain part of the gap.
-3. **The list varies by visitor location.** The second list's total for Katy moved between 1,486 and 1,662 as requests came from different places. This may add some noise to the main lists.
-
-Some of the missing shoes are real stock: about a third (32%) of the shoes that every other store lists had units at the store that does not list them. The 794 units found equal 0.6% of the main total. That is only the part we checked, not the full gap, because shoes listed at fewer than nine stores were not asked about.
-
-## Efficiency
-
-| Question | Answer |
+| What I tested | Result |
 |---|---|
-| Can one call return many products? | Listing pages: yes, 29 shoes each. Stock call: no, joined product numbers come back empty |
-| Can one call cover many stores? | No, joined store numbers return no units |
-| So what does a unit count cost? | One call per shoe per store, all sizes included: $0.0024 |
-| Every main-list shoe at 10 stores, once | 9,086 calls, about $22 and 2.5 hours at one call a second |
-| This whole project, tests included | $24.10 |
+| Many shoes in one listing call | Works, 29 shoes per page |
+| Many shoes in one stock call | Doesn't work, it comes back empty |
+| Many stores in one stock call | Doesn't work, it returns no units |
 
-Every reply is saved, so a restart never pays twice, larger runs reuse smaller ones, and `--budget` caps the day's spending.
+So the cheapest way I found to get stock is one call per shoe per store, which returns every size for $0.0024. For all 10 stores that's 9,086 calls, about $22 and 2.5 hours. The whole project cost $24.10, tests included.
 
-### A cheaper daily count
+**What I'd run every day:** you don't need to count every shoe daily, because most of the stock sits in the popular ones.
 
-Stock is concentrated in popular shoes, so a daily count does not need every shoe:
+| Shoes counted each day | Share of all units | Cost per day |
+|---|---|---|
+| Top 171 | 50% | $3.94 |
+| Top 469 | 80% | $10.18 |
+| Top 688 | 90% | $13.98 |
+| All 1,782 | 100% | $21.81 |
 
-| Shoes counted each day | Share of all units | Calls | Cost per day |
-|---|---|---|---|
-| Top 171 | 50% | 1,642 | $3.94 |
-| Top 469 | 80% | 4,243 | $10.18 |
-| Top 688 | 90% | 5,827 | $13.98 |
-| All 1,782 | 100% | 9,086 | $21.81 |
+I'd follow the top 469 every day and do a full count once a week to pick up new shoes. That's about $83 a week instead of $153. This ranking comes from one day of stock and not from sales, so I'd refresh it after each full count.
 
-Suggested schedule: follow the top 469 every day, and count everything once a week to pick up new shoes and changes in popularity. The ranking comes from one day of stock, not sales, so it should be refreshed after each full count. `python3 collect.py plan` rebuilds this table.
+To avoid paying twice, every reply is saved, so a run that stops picks up where it left off. There's also a spending cap on each day.
 
-## Units sold
+## Is the site hiding shoes?
 
-`compare` lines up two dates by store and size. A drop is a rough guide to sales. Because most sizes have 1 or 2 units, a sale often leaves a blank instead of a lower number, so sizes that went blank are reported separately. Deliveries, returns and transfers also move the count, so this is an estimate. **Only one day has been collected so far**, so there is no sales figure yet.
+Yes. Academy says these stores have 11,016 shoes between them, but its pages only showed me 9,086. I read every page, and a normal browser shows the same kind of gap, so it isn't the script missing something.
 
-**Past days cannot be filled in later.** The site only reports stock as it is now, and we know of no source for past unit counts by store. The history starts on the first day of collection, and a missed day is lost. A full count costs about $22 a day. A fixed sample is far cheaper: 50 shared shoes plus 15 per store is 650 calls, about $1.56 a day. Academy's quarterly reports could later be used to check whether the estimates track real sales.
+**Are the missing shoes really in the stores?** Some are. I took every case where nine stores list a shoe and the tenth doesn't, then asked the tenth store directly. **47 of those 146 were in stock, 794 units in all.** Peoria had the most, with 20 shoes and 282 units. I kept these separate from the 129,355 total.
 
-## Run it
+An earlier check of 60 shoes pointed the same way: 8 of the 30 that most other stores carry were in stock, and none of the 30 I picked at random were. So the totals here are probably low, but the 18% gap isn't all real stock either.
+
+**Why does it happen?** Academy doesn't say. For example, it counts 9 water shoes at Katy but only shows 6, and reloading gives the same 6. These are my best guesses, most likely first:
+
+1. **Shoes get removed after they're counted**, maybe because they can't be ordered for pickup or their data is incomplete.
+2. **The count is out of date** and still includes shoes that recently sold out.
+3. **The list changes with the visitor's location.** I saw this on a second, looser list, where Katy's total moved between 1,486 and 1,662.
+
+**What I left out:** that second list added 1,371 more store listings at five stores. I counted 39 of them and 29 had nothing in the store, so I didn't spend credit on the rest. I didn't get it for Peoria, Manhattan, Enid, Orange Park or Hickory, since the site started refusing requests after about 30 quick pages. The script now goes slower and stops if it keeps getting refused.
+
+## What almost made the numbers wrong
+
+**Warehouse stock looks like store stock.** Academy puts both in the same field, and only a label tells them apart:
+
+| Label | What it means | Counted as in the store? |
+|---|---|---|
+| `BOPIS` | In the store, and you can order it for pickup | Yes |
+| `LSI` | In the store, but no pickup option | Yes |
+| `STS` | Can be shipped to the store from a shared pool | No, it has its own column |
+
+I caught this when three different stores all reported the same 356 units of one size. It matters a lot, because 70% of the units Academy reported were shared stock. If I'd mixed them in, warehouse movements would have looked like store sales. I worked these labels out from the data, not from Academy's documentation.
+
+**Blank doesn't mean zero.** Sometimes Academy gives no number for a size. It could be sold out or never carried, so I left it blank instead of guessing.
+
+## Getting to units sold
+
+The idea is to count the same shoes on two days and look at what dropped. `collect.py compare` does this for each store and size, but there are a few things to know:
+
+- **It's an estimate.** Deliveries, returns and transfers also change the count.
+- **Small numbers make it harder.** 83% of the sizes in stock have only 1 or 2 units, so a sale often turns a number into a blank. I report those separately.
+- **You can't go back in time.** The site only shows stock as it is right now, and I don't know of a source for past counts by store. The history starts the first day you collect, and a missed day is gone.
+
+## What I'd do next
+
+1. **Count a second day**, so there's a first estimate of units sold.
+2. **Widen the hidden shoe check** to shoes that eight stores list, since the first round found real stock.
+3. **Get the second list** for the other five stores at the slower pace.
+4. **Sort out permission.** Academy's terms restrict automated collection, so I'd want that settled before a fund relies on this.
+
+## Run it yourself
+
+It's plain Python with nothing to install, but you'll need a String API key.
 
 ```bash
 echo "STRING_API_KEY=your-string-key" > .env
@@ -119,15 +122,8 @@ python3 -m unittest discover tests
 |---|---|
 | `listing.csv.gz`, `filled.csv.gz` | Shoes per store from the pickup list, and those added after |
 | `stock.csv.gz` | One row per store and size: `store_units`, `ship_to_store_units`, `online_units` |
-| `hidden.csv.gz`, `hidden_stock.csv.gz` | Shoes a store does not list but was asked about: units per shoe, then per size |
+| `hidden.csv.gz`, `hidden_stock.csv.gz` | Shoes a store doesn't list but I asked about anyway: units per shoe, then per size |
 | `overlap.csv.gz` | How many stores carry each shoe |
 | `coverage*.json`, `audit.json`, `stock_summary.json` | The checks behind the numbers above |
 
-`probe*.py` are the small experiments behind the efficiency table.
-
-## Next
-
-1. Count the same shoes on a second day, so changes can be reported.
-2. Read the second list for the other five stores at the slower pace.
-3. Widen the hidden-shoe check to shoes listed at eight or fewer stores: `collect.py hidden --listed-at 8`.
-4. Ask Academy or a data partner about permission: its terms restrict automated collection, which matters before a fund relies on this.
+The `probe*.py` files are the small experiments I ran to answer the efficiency questions.
