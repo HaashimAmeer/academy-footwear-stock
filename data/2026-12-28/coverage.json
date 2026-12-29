@@ -1,0 +1,154 @@
+[
+ {
+  "store_id": 33,
+  "state": "TX",
+  "city": "Katy",
+  "site_total": 1409,
+  "totals_seen": [
+   1409
+  ],
+  "pages": 49,
+  "pages_read": 49,
+  "found": 1169,
+  "sponsored_only": 3,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 162,
+  "state": "AL",
+  "city": "Auburn",
+  "site_total": 1153,
+  "totals_seen": [
+   1153
+  ],
+  "pages": 40,
+  "pages_read": 40,
+  "found": 959,
+  "sponsored_only": 5,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 93,
+  "state": "AR",
+  "city": "Little Rock",
+  "site_total": 1104,
+  "totals_seen": [
+   1104,
+   1110
+  ],
+  "pages": 39,
+  "pages_read": 39,
+  "found": 880,
+  "sponsored_only": 2,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 344,
+  "state": "IL",
+  "city": "Peoria",
+  "site_total": 803,
+  "totals_seen": [
+   400,
+   803
+  ],
+  "pages": 28,
+  "pages_read": 28,
+  "found": 608,
+  "sponsored_only": 2,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 281,
+  "state": "KS",
+  "city": "Manhattan",
+  "site_total": 970,
+  "totals_seen": [
+   970
+  ],
+  "pages": 34,
+  "pages_read": 34,
+  "found": 810,
+  "sponsored_only": 4,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 271,
+  "state": "OK",
+  "city": "Enid",
+  "site_total": 889,
+  "totals_seen": [
+   889
+  ],
+  "pages": 31,
+  "pages_read": 31,
+  "found": 752,
+  "sponsored_only": 4,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 107,
+  "state": "GA",
+  "city": "Snellville",
+  "site_total": 1101,
+  "totals_seen": [
+   1101
+  ],
+  "pages": 38,
+  "pages_read": 38,
+  "found": 891,
+  "sponsored_only": 5,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 101,
+  "state": "FL",
+  "city": "Orange Park",
+  "site_total": 1269,
+  "totals_seen": [
+   1269
+  ],
+  "pages": 44,
+  "pages_read": 44,
+  "found": 1064,
+  "sponsored_only": 2,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 28,
+  "state": "TN",
+  "city": "Hixson",
+  "site_total": 1147,
+  "totals_seen": [
+   1147
+  ],
+  "pages": 40,
+  "pages_read": 40,
+  "found": 955,
+  "sponsored_only": 3,
+  "failed_pages": [],
+  "complete": false
+ },
+ {
+  "store_id": 144,
+  "state": "NC",
+  "city": "Hickory",
+  "site_total": 1171,
+  "totals_seen": [
+   1171
+  ],
+  "pages": 41,
+  "pages_read": 41,
+  "found": 965,
+  "sponsored_only": 3,
+  "failed_pages": [],
+  "complete": false
+ }
+]

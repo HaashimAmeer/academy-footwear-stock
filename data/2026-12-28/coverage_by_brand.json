@@ -1,0 +1,1255 @@
+[
+ {
+  "store_id": 33,
+  "state": "TX",
+  "city": "Katy",
+  "site_by_brand": 1407,
+  "before": 1213,
+  "after": 1471,
+  "still_short": 25,
+  "gaps_site_vs_ours": {
+   "Altra": [
+    13,
+    12
+   ],
+   "Birkenstock": [
+    33,
+    32
+   ],
+   "Brava Soccer": [
+    15,
+    11
+   ],
+   "Brazos": [
+    35,
+    34
+   ],
+   "Cat Footwear": [
+    14,
+    13
+   ],
+   "Nike": [
+    229,
+    219
+   ],
+   "OOFOS": [
+    14,
+    11
+   ],
+   "Sof Sole": [
+    36,
+    35
+   ],
+   "Softspikes": [
+    5,
+    4
+   ],
+   "Sperry": [
+    1,
+    0
+   ],
+   "Tactical Performance": [
+    6,
+    5
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [
+     1486,
+     1502,
+     1524,
+     1527,
+     1529,
+     1533,
+     1555,
+     1662
+    ],
+    "shown": 1271,
+    "new": 258,
+    "requests": 53,
+    "failed_pages": [
+     54,
+     55,
+     56,
+     57,
+     58
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 162,
+  "state": "AL",
+  "city": "Auburn",
+  "site_by_brand": 1153,
+  "before": 1140,
+  "after": 1238,
+  "still_short": 8,
+  "gaps_site_vs_ours": {
+   "Brava Soccer": [
+    13,
+    10
+   ],
+   "Cat Footwear": [
+    13,
+    12
+   ],
+   "Heartland": [
+    1,
+    0
+   ],
+   "Hi-Tec": [
+    3,
+    2
+   ],
+   "Reebok": [
+    17,
+    15
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [
+     1275,
+     1359
+    ],
+    "shown": 1180,
+    "repeats": 44,
+    "new": 98,
+    "requests": 44,
+    "failed_pages": []
+   }
+  ]
+ },
+ {
+  "store_id": 93,
+  "state": "AR",
+  "city": "Little Rock",
+  "site_by_brand": 1104,
+  "before": 882,
+  "after": 1186,
+  "still_short": 25,
+  "gaps_site_vs_ours": {
+   "Brava Soccer": [
+    14,
+    8
+   ],
+   "Brazos": [
+    32,
+    30
+   ],
+   "Crocs": [
+    120,
+    112
+   ],
+   "Grabber": [
+    2,
+    1
+   ],
+   "Riddell": [
+    4,
+    3
+   ],
+   "Sof Sole": [
+    36,
+    35
+   ],
+   "Softspikes": [
+    5,
+    3
+   ],
+   "Under Armour": [
+    41,
+    39
+   ],
+   "Wolverine": [
+    19,
+    17
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [
+     1235,
+     1289
+    ],
+    "shown": 1109,
+    "repeats": 4,
+    "new": 304,
+    "requests": 41,
+    "failed_pages": [
+     31,
+     33,
+     34,
+     35
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 344,
+  "state": "IL",
+  "city": "Peoria",
+  "site_by_brand": 803,
+  "before": 610,
+  "after": 610,
+  "still_short": 193,
+  "gaps_site_vs_ours": {
+   "adidas": [
+    86,
+    61
+   ],
+   "Ariat": [
+    8,
+    6
+   ],
+   "ASICS": [
+    16,
+    14
+   ],
+   "Birkenstock": [
+    3,
+    0
+   ],
+   "Brava Soccer": [
+    14,
+    10
+   ],
+   "Brazos": [
+    24,
+    14
+   ],
+   "Brooks": [
+    18,
+    16
+   ],
+   "Carhartt": [
+    3,
+    2
+   ],
+   "CAT": [
+    2,
+    1
+   ],
+   "Cat Footwear": [
+    6,
+    5
+   ],
+   "Crocs": [
+    72,
+    63
+   ],
+   "DryGuy": [
+    2,
+    1
+   ],
+   "Durango": [
+    1,
+    0
+   ],
+   "Freely": [
+    8,
+    7
+   ],
+   "HEYDUDE": [
+    26,
+    18
+   ],
+   "Hi-Tec": [
+    3,
+    2
+   ],
+   "Joma": [
+    5,
+    4
+   ],
+   "Jordan": [
+    8,
+    6
+   ],
+   "Justin": [
+    1,
+    0
+   ],
+   "Justin Boots": [
+    5,
+    4
+   ],
+   "LaCrosse": [
+    1,
+    0
+   ],
+   "Magellan Outdoors": [
+    57,
+    40
+   ],
+   "Merrell": [
+    6,
+    3
+   ],
+   "Muck Boot": [
+    1,
+    0
+   ],
+   "New Balance": [
+    22,
+    16
+   ],
+   "Nike": [
+    138,
+    117
+   ],
+   "O'Rageous": [
+    7,
+    5
+   ],
+   "OOFOS": [
+    7,
+    5
+   ],
+   "Puma": [
+    2,
+    1
+   ],
+   "Reebok": [
+    11,
+    9
+   ],
+   "REEF": [
+    3,
+    2
+   ],
+   "Rocky": [
+    1,
+    0
+   ],
+   "SKECHERS": [
+    78,
+    47
+   ],
+   "Sneaker Balls": [
+    6,
+    5
+   ],
+   "Sof Sole": [
+    34,
+    27
+   ],
+   "Softspikes": [
+    5,
+    3
+   ],
+   "Spenco": [
+    6,
+    4
+   ],
+   "Tactical Performance": [
+    3,
+    2
+   ],
+   "Timberland": [
+    5,
+    4
+   ],
+   "Under Armour": [
+    28,
+    25
+   ],
+   "Volcom": [
+    1,
+    0
+   ],
+   "Wolverine": [
+    12,
+    7
+   ],
+   "Yaktrax": [
+    5,
+    1
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [],
+    "shown": 0,
+    "repeats": 0,
+    "new": 0,
+    "requests": 0,
+    "failed_pages": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 281,
+  "state": "KS",
+  "city": "Manhattan",
+  "site_by_brand": 970,
+  "before": 814,
+  "after": 814,
+  "still_short": 157,
+  "gaps_site_vs_ours": {
+   "adidas": [
+    93,
+    78
+   ],
+   "ASICS": [
+    19,
+    18
+   ],
+   "Birkenstock": [
+    18,
+    14
+   ],
+   "Brava Soccer": [
+    16,
+    12
+   ],
+   "Brazos": [
+    21,
+    14
+   ],
+   "Brooks": [
+    22,
+    16
+   ],
+   "Cat Footwear": [
+    4,
+    3
+   ],
+   "Columbia Sportswear": [
+    10,
+    9
+   ],
+   "Converse": [
+    9,
+    7
+   ],
+   "Crocs": [
+    109,
+    87
+   ],
+   "HEYDUDE": [
+    40,
+    29
+   ],
+   "Joma": [
+    5,
+    4
+   ],
+   "Jordan": [
+    8,
+    7
+   ],
+   "LaCrosse": [
+    1,
+    0
+   ],
+   "Magellan Outdoors": [
+    65,
+    53
+   ],
+   "Merrell": [
+    12,
+    9
+   ],
+   "New Balance": [
+    35,
+    34
+   ],
+   "Nike": [
+    168,
+    149
+   ],
+   "O'Rageous": [
+    6,
+    4
+   ],
+   "OOFOS": [
+    7,
+    5
+   ],
+   "Puma": [
+    13,
+    12
+   ],
+   "Ryka": [
+    2,
+    1
+   ],
+   "SKECHERS": [
+    84,
+    66
+   ],
+   "Sneaker Balls": [
+    6,
+    5
+   ],
+   "Sof Sole": [
+    34,
+    30
+   ],
+   "Softspikes": [
+    4,
+    3
+   ],
+   "Spenco": [
+    6,
+    5
+   ],
+   "Tactical Performance": [
+    3,
+    2
+   ],
+   "Under Armour": [
+    31,
+    29
+   ],
+   "Volcom": [
+    1,
+    0
+   ],
+   "Wolverine": [
+    15,
+    9
+   ],
+   "Yaktrax": [
+    8,
+    4
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [],
+    "shown": 0,
+    "repeats": 0,
+    "new": 0,
+    "requests": 0,
+    "failed_pages": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 271,
+  "state": "OK",
+  "city": "Enid",
+  "site_by_brand": 889,
+  "before": 756,
+  "after": 756,
+  "still_short": 134,
+  "gaps_site_vs_ours": {
+   "adidas": [
+    93,
+    80
+   ],
+   "Ariat": [
+    6,
+    4
+   ],
+   "ASICS": [
+    16,
+    15
+   ],
+   "Birkenstock": [
+    5,
+    0
+   ],
+   "Brava Soccer": [
+    15,
+    11
+   ],
+   "Brazos": [
+    22,
+    17
+   ],
+   "Brooks": [
+    18,
+    16
+   ],
+   "Cat Footwear": [
+    4,
+    3
+   ],
+   "Crocs": [
+    108,
+    91
+   ],
+   "Durango": [
+    1,
+    0
+   ],
+   "HEYDUDE": [
+    25,
+    22
+   ],
+   "Joma": [
+    5,
+    4
+   ],
+   "Jordan": [
+    17,
+    15
+   ],
+   "LaCrosse": [
+    1,
+    0
+   ],
+   "Lock Laces": [
+    1,
+    0
+   ],
+   "Magellan Outdoors": [
+    50,
+    44
+   ],
+   "New Balance": [
+    31,
+    28
+   ],
+   "Nike": [
+    167,
+    145
+   ],
+   "OOFOS": [
+    7,
+    4
+   ],
+   "Reebok": [
+    8,
+    7
+   ],
+   "REEF": [
+    3,
+    1
+   ],
+   "SKECHERS": [
+    82,
+    64
+   ],
+   "Sneaker Balls": [
+    6,
+    5
+   ],
+   "Sof Sole": [
+    34,
+    27
+   ],
+   "Softspikes": [
+    5,
+    4
+   ],
+   "Tactical Performance": [
+    2,
+    1
+   ],
+   "Timberland": [
+    4,
+    2
+   ],
+   "Under Armour": [
+    32,
+    30
+   ],
+   "Wolverine": [
+    16,
+    13
+   ],
+   "Yaktrax": [
+    4,
+    1
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [],
+    "shown": 0,
+    "repeats": 0,
+    "new": 0,
+    "requests": 0,
+    "failed_pages": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 107,
+  "state": "GA",
+  "city": "Snellville",
+  "site_by_brand": 1100,
+  "before": 896,
+  "after": 1199,
+  "still_short": 18,
+  "gaps_site_vs_ours": {
+   "Brava Soccer": [
+    15,
+    9
+   ],
+   "Brazos": [
+    33,
+    32
+   ],
+   "Cat Footwear": [
+    14,
+    13
+   ],
+   "Crocs": [
+    115,
+    114
+   ],
+   "Heartland": [
+    1,
+    0
+   ],
+   "KEEN": [
+    1,
+    0
+   ],
+   "Merrell": [
+    12,
+    11
+   ],
+   "River's Edge Products": [
+    1,
+    0
+   ],
+   "Sneaker Balls": [
+    6,
+    5
+   ],
+   "Sof Sole": [
+    33,
+    32
+   ],
+   "Tactical Performance": [
+    5,
+    4
+   ],
+   "Wolverine": [
+    24,
+    22
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [
+     1274
+    ],
+    "shown": 1164,
+    "repeats": 15,
+    "new": 303,
+    "requests": 43,
+    "failed_pages": [
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 101,
+  "state": "FL",
+  "city": "Orange Park",
+  "site_by_brand": 1267,
+  "before": 1066,
+  "after": 1066,
+  "still_short": 204,
+  "gaps_site_vs_ours": {
+   "adidas": [
+    121,
+    98
+   ],
+   "Altra": [
+    1,
+    0
+   ],
+   "Ariat": [
+    17,
+    15
+   ],
+   "ASICS": [
+    26,
+    22
+   ],
+   "BCG": [
+    10,
+    9
+   ],
+   "Birkenstock": [
+    18,
+    11
+   ],
+   "Brava Soccer": [
+    14,
+    9
+   ],
+   "Brazos": [
+    33,
+    27
+   ],
+   "Brooks": [
+    30,
+    20
+   ],
+   "Cat Footwear": [
+    9,
+    6
+   ],
+   "Columbia Sportswear": [
+    13,
+    11
+   ],
+   "Converse": [
+    12,
+    11
+   ],
+   "Crocs": [
+    131,
+    109
+   ],
+   "DC": [
+    2,
+    1
+   ],
+   "Durango": [
+    1,
+    0
+   ],
+   "Heartland": [
+    1,
+    0
+   ],
+   "HEYDUDE": [
+    45,
+    35
+   ],
+   "Hi-Tec": [
+    3,
+    2
+   ],
+   "Joma": [
+    4,
+    3
+   ],
+   "Jordan": [
+    20,
+    17
+   ],
+   "Justin Boots": [
+    9,
+    7
+   ],
+   "LaCrosse": [
+    2,
+    1
+   ],
+   "Magellan Outdoors": [
+    75,
+    60
+   ],
+   "Merrell": [
+    17,
+    13
+   ],
+   "Mizuno": [
+    1,
+    0
+   ],
+   "Muck Boot": [
+    2,
+    1
+   ],
+   "New Balance": [
+    40,
+    36
+   ],
+   "Nike": [
+    197,
+    175
+   ],
+   "OOFOS": [
+    12,
+    9
+   ],
+   "Reebok": [
+    13,
+    12
+   ],
+   "REEF": [
+    20,
+    18
+   ],
+   "River's Edge Products": [
+    1,
+    0
+   ],
+   "SKECHERS": [
+    119,
+    103
+   ],
+   "Sneaker Balls": [
+    7,
+    3
+   ],
+   "Sof Sole": [
+    34,
+    27
+   ],
+   "Softspikes": [
+    3,
+    1
+   ],
+   "Spenco": [
+    6,
+    5
+   ],
+   "Starter": [
+    3,
+    2
+   ],
+   "Tactical Performance": [
+    5,
+    4
+   ],
+   "Timberland": [
+    17,
+    15
+   ],
+   "Under Armour": [
+    43,
+    42
+   ],
+   "Volcom": [
+    1,
+    0
+   ],
+   "Wolverine": [
+    19,
+    17
+   ],
+   "Xtratuf": [
+    11,
+    9
+   ],
+   "Yaktrax": [
+    5,
+    3
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [],
+    "shown": 0,
+    "repeats": 0,
+    "new": 0,
+    "requests": 0,
+    "failed_pages": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 28,
+  "state": "TN",
+  "city": "Hixson",
+  "site_by_brand": 1146,
+  "before": 958,
+  "after": 1149,
+  "still_short": 46,
+  "gaps_site_vs_ours": {
+   "Ariat": [
+    12,
+    11
+   ],
+   "Birkenstock": [
+    23,
+    21
+   ],
+   "Brava Soccer": [
+    14,
+    11
+   ],
+   "Brazos": [
+    28,
+    23
+   ],
+   "Cat Footwear": [
+    7,
+    6
+   ],
+   "Crocs": [
+    131,
+    116
+   ],
+   "HEYDUDE": [
+    40,
+    38
+   ],
+   "Jordan": [
+    22,
+    20
+   ],
+   "Justin Boots": [
+    8,
+    6
+   ],
+   "LaCrosse": [
+    3,
+    2
+   ],
+   "Nike": [
+    188,
+    187
+   ],
+   "OOFOS": [
+    5,
+    4
+   ],
+   "River's Edge Products": [
+    1,
+    0
+   ],
+   "Sof Sole": [
+    37,
+    34
+   ],
+   "Timberland": [
+    14,
+    13
+   ],
+   "Under Armour": [
+    36,
+    33
+   ],
+   "Wolverine": [
+    19,
+    17
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [
+     1278,
+     1329
+    ],
+    "shown": 873,
+    "repeats": 0,
+    "new": 191,
+    "requests": 31,
+    "failed_pages": [
+     29,
+     30,
+     31,
+     32,
+     34,
+     35,
+     36,
+     37,
+     39,
+     40,
+     41,
+     43,
+     44,
+     45
+    ]
+   }
+  ]
+ },
+ {
+  "store_id": 144,
+  "state": "NC",
+  "city": "Hickory",
+  "site_by_brand": 1169,
+  "before": 968,
+  "after": 968,
+  "still_short": 205,
+  "gaps_site_vs_ours": {
+   "adidas": [
+    111,
+    94
+   ],
+   "Altra": [
+    3,
+    1
+   ],
+   "Ariat": [
+    18,
+    15
+   ],
+   "ASICS": [
+    21,
+    18
+   ],
+   "BCG": [
+    9,
+    8
+   ],
+   "Birkenstock": [
+    27,
+    21
+   ],
+   "Brava Soccer": [
+    15,
+    11
+   ],
+   "Brazos": [
+    33,
+    26
+   ],
+   "Brooks": [
+    35,
+    24
+   ],
+   "Cat Footwear": [
+    8,
+    6
+   ],
+   "Cole Haan": [
+    3,
+    2
+   ],
+   "Columbia Sportswear": [
+    15,
+    13
+   ],
+   "Converse": [
+    9,
+    8
+   ],
+   "Crocs": [
+    119,
+    94
+   ],
+   "HEYDUDE": [
+    39,
+    28
+   ],
+   "Hi-Tec": [
+    3,
+    2
+   ],
+   "Jordan": [
+    18,
+    17
+   ],
+   "Justin Boots": [
+    12,
+    11
+   ],
+   "KEEN": [
+    5,
+    3
+   ],
+   "LaCrosse": [
+    3,
+    1
+   ],
+   "Magellan Outdoors": [
+    74,
+    57
+   ],
+   "Merrell": [
+    15,
+    13
+   ],
+   "Muck Boot": [
+    3,
+    2
+   ],
+   "New Balance": [
+    33,
+    30
+   ],
+   "Nike": [
+    183,
+    166
+   ],
+   "O'Rageous": [
+    4,
+    3
+   ],
+   "OOFOS": [
+    7,
+    5
+   ],
+   "Puma": [
+    11,
+    9
+   ],
+   "REEF": [
+    2,
+    0
+   ],
+   "Riddell": [
+    6,
+    5
+   ],
+   "SKECHERS": [
+    102,
+    73
+   ],
+   "Sneaker Balls": [
+    5,
+    4
+   ],
+   "Sof Sole": [
+    37,
+    28
+   ],
+   "Softspikes": [
+    5,
+    3
+   ],
+   "Spenco": [
+    5,
+    3
+   ],
+   "Sperry": [
+    1,
+    0
+   ],
+   "Tactical Performance": [
+    5,
+    4
+   ],
+   "Under Armour": [
+    36,
+    33
+   ],
+   "Wolverine": [
+    21,
+    18
+   ],
+   "Yaktrax": [
+    4,
+    1
+   ]
+  },
+  "views": [
+   {
+    "view": "lsi",
+    "site_totals": [],
+    "shown": 0,
+    "repeats": 0,
+    "new": 0,
+    "requests": 0,
+    "failed_pages": [
+     1
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "store_id": 33,
+  "state": "TX",
+  "city": "Katy"
+ },
+ {
+  "store_id": 162,
+  "state": "AL",
+  "city": "Auburn"
+ },
+ {
+  "store_id": 93,
+  "state": "AR",
+  "city": "Little Rock"
+ },
+ {
+  "store_id": 344,
+  "state": "IL",
+  "city": "Peoria"
+ },
+ {
+  "store_id": 281,
+  "state": "KS",
+  "city": "Manhattan"
+ },
+ {
+  "store_id": 271,
+  "state": "OK",
+  "city": "Enid"
+ },
+ {
+  "store_id": 107,
+  "state": "GA",
+  "city": "Snellville"
+ },
+ {
+  "store_id": 101,
+  "state": "FL",
+  "city": "Orange Park"
+ },
+ {
+  "store_id": 28,
+  "state": "TN",
+  "city": "Hixson"
+ },
+ {
+  "store_id": 144,
+  "state": "NC",
+  "city": "Hickory"
+ }
+]

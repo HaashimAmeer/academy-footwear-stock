@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academy footwear stock, 10 stores</title>
+<style>
+:root{color-scheme:light;--ink:#191919;--mute:#666;--line:#e4e4e4;--s1:#257de0;--s2:#f47230;--quiet:#c9cdd2}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:40px 20px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:24px;line-height:1.3;margin:28px 0 4px}h3{font-size:16px;margin:32px 0 8px}
+p{margin:0}.mute{color:var(--mute)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-top:28px;flex-wrap:wrap}nav button{border:0;background:none;padding:10px 0;color:var(--mute);border-bottom:3px solid transparent}nav button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;width:100%;border:0;background:none;padding:5px 0;text-align:left}
+button.row{padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:6px}button.row:hover,button.row.on{background:#f1f5fa}.t{display:flex;align-items:center;gap:8px;min-width:0}.f{height:18px;border-radius:0 4px 4px 0;background:var(--quiet);flex:none}.on .f{background:var(--s1)}.on{font-weight:600}
+.item{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 0;text-align:left}button.item:hover{background:#f6f8fa}.item span:last-child{white-space:nowrap}.item[aria-pressed=true]{font-weight:600}
+input{width:100%;padding:12px 14px;border:1px solid #bbb;border-radius:8px;margin-top:24px}
+.fact{border-bottom:1px solid var(--line);padding:24px 0}.fact h2{margin-top:0;font-size:20px}.split{display:flex;gap:2px;height:26px;margin:14px 0 8px}.split i:first-child{background:var(--s1)}.split i:last-child{background:var(--s2);border-radius:0 4px 4px 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+@media(max-width:560px){.item{flex-direction:column;gap:2px}.row{grid-template-columns:120px 1fr}}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>What shoes are in stock at 10 Academy stores?</h1><p class="mute" id="when"></p>
+<nav role="tablist"><button role="tab" data-t="store">Pick a store</button><button role="tab" data-t="shoe">Pick a shoe</button><button role="tab" data-t="trust">Can I trust this?</button></nav>
+<div id="store"><h3>Units at each store. Click one to see more.</h3><div id="rank"></div>
+ <h2 id="sh"></h2><p class="mute" id="ss"></p>
+ <h3>What this store has more of than usual</h3><div id="more"></div>
+ <h3>What this store has less of than usual</h3><div id="less"></div></div>
+<div id="shoe" hidden><input id="q" type="search" placeholder="Search by name or brand" aria-label="Search shoes by name or brand">
+ <div id="detail"><h2 id="fh"></h2><p class="mute" id="fs"></p><div id="fb" style="margin-top:14px"></div></div><h3 id="lh"></h3><div id="list"></div></div>
+<div id="trust" hidden></div>
+</main>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),n=x=>x.toLocaleString("en-US"),N=D.stores.length;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},sp=t=>el("span",{textContent:t});
+const city=i=>D.stores[i].name.split(",")[0],and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1),sum=a=>a.reduce((x,y)=>x+(y||0),0);
+const total=D.stores.map((_,i)=>sum(D.shoes.map(s=>s[4][i]))),kinds=D.stores.map((_,i)=>D.shoes.filter(s=>s[4][i]!==null).length),pairs=sum(kinds),mean=sum(total)/N;
+$("when").textContent=`${n(sum(total))} units counted on ${new Date(D.day+"T12:00").toLocaleDateString("en-US",{dateStyle:"long"})}, covering every shoe on each store's main list.`;
+const tabs=[...document.querySelectorAll("nav button")];
+function tab(t){tabs.forEach(b=>{b.ariaSelected=b.dataset.t===t;$(b.dataset.t).hidden=b.dataset.t!==t})}
+tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));tab("store");
+// horizontal bars, one per store; the chosen one is blue
+function bars(box,vals,on,click){const max=Math.max(...vals,1);
+ $(box).replaceChildren(...vals.map((v,i)=>[v,i]).filter(([v])=>v!==null).sort((a,b)=>b[0]-a[0]).map(([v,i])=>{const f=el("div",{className:"f"});f.style.width=`calc((100% - 64px)*${v/max})`;
+ return el(click?"button":"div",{className:"row"+(on(i)?" on":""),onclick:click?()=>click(i):null},sp(D.stores[i].name),el("div",{className:"t"},f,sp(n(v))))}))}
+const everywhere=D.shoes.map((s,k)=>[s,k]).filter(([s])=>s[4].every(v=>v!==null));
+function store(i){const r=total.filter(v=>v>total[i]).length,d=Math.round((total[i]/mean-1)*100);
+ $("sh").textContent=`${city(i)} has ${n(total[i])} units in stock`;
+ $("ss").textContent=`Across ${n(kinds[i])} different shoes. `+(r===0?`The most of the ${N} stores`:r===N-1?`The fewest of the ${N} stores`:`Number ${r+1} of the ${N} stores`)+(d?`, ${Math.abs(d)}% ${d>0?"above":"below"} average.`:", right at the average.");
+ const had=$("rank").contains(document.activeElement);bars("rank",total,k=>k===i,store);if(had)$("rank").querySelector(".on").focus({preventScroll:true});
+ const x=everywhere.map(([s,k])=>({s,k,u:s[4][i],a:(sum(s[4])-s[4][i])/(N-1)})).sort((a,b)=>(b.u-b.a)-(a.u-a.a));
+ const show=(id,l)=>$(id).replaceChildren(...l.map(o=>el("button",{className:"item",onclick:()=>{$("q").value="";tab("shoe");shoe(o.k);scrollTo(0,0)}},sp(o.s[0]),sp(`${o.u} here, ${Math.round(o.a)} at a typical store`))));
+ show("more",x.slice(0,3));show("less",x.slice(-3).reverse())}
+store(0);
+let now;
+function shoe(k){now=k;$("detail").hidden=false;const s=D.shoes[k],got=s[4].filter(v=>v!==null).length,off=D.stores.map((_,i)=>i).filter(i=>s[4][i]===null).map(city);$("fh").textContent=s[0];
+ const price=!s[2]?"":" Sells for $"+Number(s[2]).toFixed(2)+(s[3]!==s[2]?" to $"+Number(s[3]).toFixed(2):"")+".";
+ $("fs").textContent=(got?`${n(sum(s[4]))} units across ${got} store${got===1?"":"s"}.`:`Listed at ${and(s[5].map(city))}, but only on Academy's second list, which we did not count.`)+price+(got&&off.length?` Not on the main list at ${and(off)}.`:"");
+ bars("fb",s[4],()=>true);find()}
+function find(){const q=$("q").value.trim().toLowerCase(),h=D.shoes.map((s,k)=>[s,k]).filter(([s])=>(s[0]+" "+s[1]).toLowerCase().includes(q));
+ $("lh").textContent=!q?"Shoes with the most units":h.length?`${n(h.length)} match${h.length===1?"":"es"}${h.length>10?", first 10 shown":""}`:"No shoes match";
+ $("list").replaceChildren(...h.slice(0,10).map(([s,k])=>el("button",{className:"item",ariaPressed:k===now,onclick:()=>{shoe(k);scrollTo(0,0)}},sp(s[0]),sp(s[4].some(v=>v!==null)?`${n(sum(s[4]))} units`:"Not counted"))))}
+$("q").oninput=()=>{$("detail").hidden=!!$("q").value.trim();now=$("detail").hidden?-1:now;find()};shoe(0);
+const pool=D.stores[0].pool,all=total[0]+pool,a=el("i"),b=el("i");a.style.width=total[0]/all*100+"%";b.style.width=pool/all*100+"%";
+const key=(c,t)=>{const i=el("i");i.style.background=c;return el("span",{},i,t)};
+const fact=(h,p,...x)=>el("div",{className:"fact"},el("h2",{textContent:h}),el("p",{textContent:p}),...x);
+$("trust").append(
+ fact("Warehouse stock is left out",`Academy's site mixes shoes in the store with shoes it can ship there. At ${city(0)} it reported ${n(all)} units, but only ${n(total[0])} were in the store. This page counts only those.`,el("div",{className:"split"},a,b),el("div",{className:"key"},key("var(--s1)",`In the store: ${n(total[0])}`),key("var(--s2)",`Can be shipped there: ${n(pool)}`))),
+ fact("Some shoes are missing",`Academy's pages show fewer shoes than it says each store has. We counted all ${n(pairs)} that its main lists showed, out of ${n(D.site)} it claims. That is ${Math.round(pairs/D.site*100)}%, so real totals are probably higher.`),
+ fact("Blank does not always mean zero","Sometimes Academy gives no number for a size. Those are left out of the totals, because the size could be sold out or never carried."),
+ fact("It shows stock, not sales","This is one day. Sales can be estimated once the same shoes are counted again on another day."));
+</script></body></html>
