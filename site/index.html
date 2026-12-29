@@ -23,7 +23,7 @@ input[type=range]{padding:0;accent-color:var(--s1);margin-top:8px;height:28px}.c
 <div id="brand"><h3>Units by brand. Click one to see more.</h3><div id="brands"></div><button class="link" id="all"></button>
  <h2 id="bh"></h2><p class="mute" id="bs"></p>
  <h3 id="bt"></h3><div id="bb"></div>
- <h3>Its shoes with the most units</h3><div id="top"></div>
+ <h3>Its shoes with the most units</h3><div id="top"></div><button class="link" id="allof"></button>
  <h3>Cost to track this brand every day</h3><p id="bc"></p></div>
 <div id="store" hidden><h3>Units at each store. Click one to see more.</h3><div id="rank"></div>
  <h2 id="sh"></h2><p class="mute" id="ss"></p>
@@ -67,6 +67,8 @@ function brand(b){chosen=b;bars("brands",ranked.filter((r,i)=>every||i<10||r===b
  $("bt").textContent=`${b.name}'s share of each store's units`;
  bars("bb",down(ids.map(i=>({name:D.stores[i].name,v:share[i],label:(share[i]*100).toFixed(1)+"%",on:true}))));
  $("top").replaceChildren(...b.l.slice(0,5).map(s=>item(s,many(s.t,"unit"))));
+ $("allof").textContent=`Search all ${b.name} shoes`;$("allof").hidden=b.l.length<6;
+ $("allof").onclick=()=>{$("q").value=b.name;$("q").oninput();tab("shoe");scrollTo(0,0)};
  $("bc").textContent=`${usd(c*D.call)} a day covers every ${b.name} shoe at all ${N} stores (${many(c,"call")}). Counting every shoe of every brand costs ${usd(calls*D.call)}.`}
 $("all").onclick=()=>{every=!every;brand(chosen)};brand(chosen);
 
@@ -87,9 +89,12 @@ function shoe(k){now=k;$("detail").hidden=false;const s=S[k],off=ids.filter(i=>s
  $("fs").replaceChildren((s.c?`${many(s.t,"unit")} across ${many(s.c,"store")}.`:`Listed at ${and(s.w.map(city))}, but only on Academy's second list, which is not counted here.`)+price+" ",el("a",{href:"https://www.academy.com"+s.url,target:"_blank",rel:"noopener",textContent:"See it on Academy"}));
  bars("fb",down(ids.filter(i=>s.u[i]!==null).map(i=>({name:D.stores[i].name,small:`${s.k[i]} of ${many(s.z[i],"size")}`,v:s.u[i],label:n(s.u[i]),on:true}))));
  $("fx").textContent=(s.c?"Each size and color counts as one size. ":"")+(s.c&&off.length?`Not on the main list at ${and(off.map(city))}. `:"")+found.map(h=>`We asked ${city(h[0])} directly and it had ${many(h[1],"unit")}.`).join(" ");find()}
-function find(){const q=$("q").value.trim().toLowerCase(),h=S.filter(s=>(s.name+" "+s.brand).toLowerCase().includes(q));
- $("lh").textContent=!q?"Shoes with the most units":h.length?`${n(h.length)} match${h.length===1?"":"es"}${h.length>10?", first 10 shown":""}`:"No shoes match";
- $("list").replaceChildren(...h.slice(0,10).map(s=>{const b=item(s,s.c?many(s.t,"unit"):"Not counted");b.ariaPressed=s.i===now;b.onclick=()=>{shoe(s.i);scrollTo(0,0)};return b}))}
+const plain=t=>t.toLowerCase().replace(/[\u2018\u2019]/g,"'");
+S.forEach(s=>s.f=" "+plain(s.name+" "+s.brand));
+// every match, with names that have a word starting with the search first; each group keeps most units first
+function find(){const q=plain($("q").value.trim()),h=S.filter(s=>s.f.includes(q)),starts=s=>s.f.includes(" "+q),l=q?[...h.filter(starts),...h.filter(s=>!starts(s))]:h;
+ const no=h.filter(s=>!s.c).length;$("lh").textContent=!q?`All ${n(h.length-no)} counted shoes, then ${n(no)} listed but not counted`:h.length?`${n(h.length)} match${h.length===1?"":"es"}${no?`, ${n(no)} not counted`:""}`:"No shoes match";
+ $("list").replaceChildren(...l.map(s=>{const b=item(s,s.c?many(s.t,"unit"):"Not counted");b.ariaPressed=s.i===now;b.onclick=()=>{shoe(s.i);scrollTo(0,0)};return b}))}
 $("q").oninput=()=>{$("detail").hidden=!!$("q").value.trim();now=$("detail").hidden?-1:now;find()};shoe(0);
 
 // running totals: tracking the first k shoes costs spend[k] and covers held[k] units
