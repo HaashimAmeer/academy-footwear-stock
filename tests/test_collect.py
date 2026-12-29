@@ -21,7 +21,7 @@ class Collect(unittest.TestCase):
         (self.root / "config/stores.json").write_text(json.dumps([{"store_id": 33, "state": "TX", "city": "Katy"}, {"store_id": 7, "state": "TX", "city": "X"}]))
         (self.root / "config/footwear_categories.json").write_text(json.dumps(["/c/footwear", "/c/footwear/boots", "/c/footwear/boots/work-boots"]))
         self.old = collect.ROOT, client.Client._post; collect.ROOT = self.root
-        self.sessions = []; self.calls, self.total, self.flt, self.units, self.newest = [], 4, True, 3, [[1, 2, 5], [6, 7]]
+        self.owner = None; self.sessions = []; self.calls, self.total, self.flt, self.units, self.newest = [], 4, True, 3, [[1, 2, 5], [6, 7]]
         me = self
 
         def post(_, payload):
@@ -36,6 +36,8 @@ class Collect(unittest.TestCase):
                     body = html(store, page, [prod(1), prod(5)], 2, 1)
                 else:
                     body = html(store, page, [prod(1), prod(2), prod(9, True)] if page == 1 else [prod(3), prod(4), {"targetURL": "x"}], me.total, 2, me.flt, {"Nike": 8})
+            elif "/p/" in url:
+                body = '{"sKUs":' + json.dumps([{"itemId": str(i), "parentPartNumber": me.owner or url.split("/p/")[1], "defining_attribute": [{"name": "Shoe Size", "value": str(8 + i)}, {"name": "Shoe Width", "value": "None"}, {"name": "Color", "value": "Black"}]} for i in (1, 2)]) + "}"
             else:
                 body = json.dumps({"online": {str(i): {"partNumber": str(i), "skuId": str(i), "availableQuantity": "1.0", "inventoryStatus": "IN_STOCK",
                         "deliveryMessage": {"storeDeliveryMessage": {"key": "AVAILABLE", "storeInvType": "BOPIS", **({"availableQuantity": f"{me.units}.0"} if i == 1 else {})}}} for i in (1, 2)}})
@@ -85,6 +87,22 @@ class Collect(unittest.TestCase):
     def test_plan_ends_with_every_shoe(self):
         self.go("list"); self.go("stock", "--main"); n = len(self.calls)
         self.assertIn("100% of units: top 5 shoes, 10 calls", self.go("plan")); self.assertEqual(len(self.calls), n)
+
+    def test_stock_from_a_list_asks_exactly_that_list(self):
+        path = self.root / "track.csv"; path.write_text("\ufeffstore_id,store,product_id\n33,\"Katy, TX\",5\n7,X,6\n7,X,6\n")
+        self.assertIn("2 shoe/store pairs", self.go("stock", "--from", str(path)))
+        self.assertEqual({re.findall(r"productPartNumber=(\d+)&storeId=(\d+)", u)[0] for u in self.calls}, {("5", "33"), ("6", "7")})
+        first = self.root / "data/2026-01-01/stock.csv.gz"; self.units = 1; n = len(self.calls)
+        self.go("stock", "--from", str(first), "--date", "2026-01-02"); self.assertEqual(len(self.calls), n + 2)
+        self.assertIn("Units down: 4", self.go("compare", "2026-01-01", "2026-01-02"))
+        with self.assertRaises(SystemExit): self.go("stock", "--from", "missing.csv")
+
+    def test_sizes_are_named_and_a_wrong_page_stops_after_one(self):
+        self.go("list"); self.go("stock", "--main")
+        path = self.root / "data/2026-01-01/listing.csv.gz"; collect.write(path, [{**r, "url": f"/p/{r['product_id']}"} for r in collect.read(path)])
+        self.owner = "other"; n = len(self.calls); self.assertIn("first page did not work", self.go("sizes")); self.assertEqual(len(self.calls), n + 1)
+        self.owner = None; self.go("sizes")
+        rows = collect.read(self.root / "data/2026-01-01/stock_by_size.csv.gz"); self.assertEqual({(r["shoe"], r["size"], r["width"], r["color"], r["units"]) for r in rows}, {("Shoe", "9", "", "Black", "3")})
 
     def test_audit_catches_a_hidden_shoe(self):
         self.go("list")

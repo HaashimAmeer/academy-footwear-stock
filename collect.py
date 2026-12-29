@@ -7,6 +7,9 @@
   collect.py audit     spot-check shoes a store did NOT list, to test the store filter
   collect.py stock     unit counts, one call per shoe per store: the same --shared shoes at every
                        store plus --own others picked at random per store (--all for everything)
+  collect.py stock --from LIST.csv   count exactly the shoes in a list: the page's tracking list, or
+                       an earlier day's stock.csv.gz to count the same shoes again
+  collect.py sizes     name each size and color, one product page per shoe, most-stocked shoes first
   collect.py hidden    ask a store about shoes that nearly every other store lists and it does not
   collect.py plan      cheapest set of shoes that covers most of the stock (no requests)
   collect.py report    totals, coverage and overlap between stores (no requests)
@@ -14,11 +17,11 @@
 
 --budget is the most the whole day may cost, across all commands and restarts.
 """
-import argparse, collections, concurrent.futures as cf, csv, datetime as dt, gzip, hashlib, json, random, urllib.parse
+import argparse, collections, concurrent.futures as cf, csv, datetime as dt, gzip, hashlib, json, pathlib, random, urllib.parse
 from academy.kinds import is_shoe
 from academy.budget import WORST_CASE_USD, Budget, BudgetReached
 from academy.client import ROOT, Blocked, Client, Stop
-from academy.parse import filter_counts, listing, store_stock
+from academy.parse import filter_counts, listing, listing_sizes, product_sizes, store_stock
 
 SITE = "https://www.academy.com"
 
@@ -34,7 +37,7 @@ def write(path, rows):
 def read(path):
     if not path.exists():
         return []
-    with gzip.open(path, "rt", newline="") as f:
+    with (gzip.open if path.suffix == ".gz" else open)(path, "rt", newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
@@ -62,7 +65,7 @@ class Run:
             self.stores = [s for s in self.stores if s["store_id"] in args.only]
         self.budget = Budget(args.budget, raw / "spend.json")
         self.make_client = lambda: Client(ledger=raw / "requests.jsonl", cache=raw / "cache", budget=self.budget,
-                                          gap=args.gap if args.gap is not None else 2 if args.command == "fill" else 1)
+                                          gap=args.gap if args.gap is not None else 2 if args.command in ("fill", "sizes") else 1)
         self._client = None
 
     @property
@@ -170,6 +173,18 @@ class Run:
                 want[int(r["store_id"])].setdefault(r["product_id"], r)
         return want
 
+    def tracked(self):
+        """The shoe/store pairs in --from, each once."""
+        path, pairs = pathlib.Path(self.args.source), {}
+        if not path.exists():
+            raise SystemExit(f"{path} not found")
+        rows = read(path)
+        if not rows or not {"store_id", "product_id"} <= set(rows[0]):
+            raise SystemExit(f"{path} needs store_id and product_id columns")
+        for r in rows:
+            pairs.setdefault((r["store_id"], r["product_id"]), {"store_id": r["store_id"], "product_id": r["product_id"], "sku_count": 0})
+        return list(pairs.values())
+
     def listed(self):
         """Every shoe/store pair found, by the plain list or by brand."""
         rows, seen = [], set()
@@ -264,10 +279,17 @@ class Run:
         return self.get(stock_url(product, store), parse)
 
     def stock(self):
-        listed = self.listed()
+        listed = self.tracked() if self.args.source else self.listed()
         if not listed:
             raise SystemExit("Run 'list' first.")
-        want, sizes = self.pick(listed), collections.Counter(int(r["store_id"]) for r in listed)
+        if self.args.source:
+            want = collections.defaultdict(dict)
+            for r in listed:
+                want[int(r["store_id"])][r["product_id"]] = r
+            print(f"{len(listed):,} shoe/store pairs in the list; at most ${len(listed) * WORST_CASE_USD:.2f}")
+        else:
+            want = self.pick(listed)
+        sizes = collections.Counter(int(r["store_id"]) for r in listed)
         out, summary = [], []
         for s in self.stores:
             sid = s["store_id"]
@@ -288,6 +310,66 @@ class Run:
         write(self.data / "stock.csv.gz", out)
         (self.data / "stock_summary.json").write_text(json.dumps(summary, indent=1))
         print(f"Counted so far today: ${self.budget.spent:.2f}")
+
+    # ---- sizes ----
+    def sizes(self):
+        """The stock call gives item numbers, not sizes. A product page names all of a shoe's sizes and
+        colors at once, for every store, so one page per shoe is enough."""
+        main = {(r["store_id"], r["product_id"]) for r in read(self.data / "listing.csv.gz")}
+        path, stock = self.data / "sizes.csv.gz", [r for r in read(self.data / "stock.csv.gz") if (r["store_id"], r["product_id"]) in main]
+        if not stock:
+            raise SystemExit("Run 'list' and 'stock' first.")
+        owner = {r["item_id"]: r["product_id"] for r in stock}
+        names = {r["item_id"]: {k: r[k] for k in ("size", "width", "color")} for r in read(path)}
+        if not names:   # category pages we already have name a few
+            for f in (ROOT / "raw" / self.day / "cache").glob("*.gz"):
+                with gzip.open(f, "rt") as h:
+                    text = h.read()
+                if "definingAttributes" in text:
+                    names.update({i: v for i, v in listing_sizes(json.loads(text)["data"]).items() if i in owner})
+        shoes = {r["product_id"]: r for r in self.listed() if is_shoe(r["name"], r["brand"])}
+        units, unnamed = collections.Counter(), set()
+        for r in stock:
+            if r["store_units"] and r["product_id"] in shoes:
+                units[r["product_id"]] += int(r["store_units"])
+                if r["item_id"] not in names:
+                    unnamed.add(r["product_id"])
+        jobs = [p for p, _ in units.most_common(self.args.top) if p in unnamed]
+        print(f"{len(jobs):,} of the top {self.args.top:,} shoes still need size names; at most ${len(jobs) * WORST_CASE_USD:.2f}", flush=True)
+
+        def page(product):
+            def parse(html):
+                found = product_sizes(html, product)
+                if not found:
+                    raise ValueError("no sizes for this shoe on its page")
+                return found
+            return self.get(SITE + shoes[product]["url"], parse)
+        done, failed, stopped = self.many(page, jobs[:1])   # try one before paying for the rest
+        if done:
+            more, bad, stopped = self.many(page, jobs[1:])
+            done.update(more), failed.update(bad)
+        elif jobs:
+            print("the first page did not work, so the rest were not requested")
+        for found in done.values():
+            names.update({i: v for i, v in found.items() if i in owner})
+        write(path, [{"product_id": owner[i], "item_id": i, **names[i]} for i in sorted(names) if i in owner])
+        self.by_size(stock, names)
+        total = sum(units.values())
+        named = sum(int(r["store_units"]) for r in stock if r["store_units"] and r["product_id"] in shoes and r["item_id"] in names)
+        print(f"{len(done):,} pages read, {len(failed)} failed{', stopped early; run again to carry on' if stopped else ''}. "
+              f"Size known for {named:,} of {total:,} units ({named / total if total else 0:.0%}). Counted that day: ${self.budget.spent:.2f}")
+        for p, e in list(failed.items())[:5]:
+            print(f"  {p} {shoes[p]['name']}: {e}")
+
+    def by_size(self, stock, names):
+        """What is on the shelf, readable without looking anything up. Blank size = not known yet."""
+        info = {r["product_id"]: r for r in self.listed()}
+        city = {str(s["store_id"]): f"{s['city']}, {s['state']}" for s in json.loads((ROOT / "config/stores.json").read_text())}
+        blank = {"size": "", "width": "", "color": ""}
+        write(self.data / "stock_by_size.csv.gz", [
+            {"store_id": r["store_id"], "store": city.get(r["store_id"], ""), "brand": info[r["product_id"]]["brand"], "shoe": info[r["product_id"]]["name"],
+             **names.get(r["item_id"], blank), "units": r["store_units"], "product_id": r["product_id"], "item_id": r["item_id"]}
+            for r in stock if int(r["store_units"] or 0) and r["product_id"] in info and is_shoe(info[r["product_id"]]["name"], info[r["product_id"]]["brand"])])
 
     def audit(self):
         """Ask for units on shoes a store did NOT list. 'likely' ones are sold at most of the
@@ -383,7 +465,7 @@ class Run:
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["list", "fill", "audit", "stock", "hidden", "report", "plan", "compare"])
+    p.add_argument("command", choices=["list", "fill", "audit", "stock", "sizes", "hidden", "report", "plan", "compare"])
     p.add_argument("days", nargs="*")
     p.add_argument("--budget", type=float, default=1.20)
     p.add_argument("--stores", type=int, default=None, help="only the first N stores")
@@ -395,6 +477,8 @@ def main(argv=None):
     p.add_argument("--own", type=int, default=30, help="stock: other shoes per store, picked at random")
     p.add_argument("--all", action="store_true", help="stock: every listed shoe")
     p.add_argument("--main", action="store_true", help="stock: the sample plus every shoe on each store's main (pickup) list")
+    p.add_argument("--from", dest="source", help="stock: count exactly the store_id and product_id pairs in this file")
+    p.add_argument("--top", type=int, default=423, help="sizes: how many of the most-stocked shoes to name")
     p.add_argument("--listed-at", type=int, default=9, help="hidden: ask about shoes this many stores list")
     p.add_argument("--sample", type=int, default=3, help="audit: shoes per store in each of the two groups")
     p.add_argument("--date", default=dt.date.today().isoformat())

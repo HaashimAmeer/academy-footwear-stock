@@ -9,12 +9,14 @@ This counts how many units of each shoe, in every size, are in stock at 10 Acade
 - **Is the site hiding shoes?** Yes. Its pages only show 82% of the footwear it says these stores have, and some of the missing ones really are in stock.
 - **Units sold:** not yet, since that needs at least two days of counts and I have one.
 
+![The page, showing units by brand](docs/page.png)
+
 **To look through the data**, download `site/index.html` and open it in a browser. It works offline, and it's built around what I think a fund would ask:
 
 - **Brands:** how much of the shelf does each company hold, and what would it cost to track one every day?
 - **Stores:** what does each store have more or less of than usual?
-- **Shoes:** how many units and sizes are left at each store?
-- **Daily cost:** what does a daily budget get you? You can download the list of shoes to track.
+- **Shoes:** how many units are left at each store, and in which sizes?
+- **Daily cost:** what does a daily budget get you? You can download the list of shoes to track and give it straight to the script.
 - **Limits:** what the numbers can't tell you.
 
 ## What's in each store
@@ -38,6 +40,8 @@ The last column is the fairest way to compare stores, since it's the same shoes 
 
 I picked the 10 stores for variety - 10 different states, with a mix of big-city suburbs and smaller towns. They don't represent the whole chain, so I wouldn't use them to say how Academy is doing nationwide.
 
+**Sizes have names for 88% of the units.** Academy's stock data identifies each size by an item number, so I read one product page per shoe to find out which size and color it is. I did this for the 423 most-stocked shoes, where every unit now has a name. The rest are counted but mostly show only the item number. This matters because a store with 20 pairs in every size is in a different spot from one with 20 pairs in just 6s and 14s.
+
 ## Is it efficient?
 
 | What I tested | Result |
@@ -46,7 +50,7 @@ I picked the 10 stores for variety - 10 different states, with a mix of big-city
 | Many shoes in one stock call | Doesn't work, it comes back empty |
 | Many stores in one stock call | Doesn't work, it returns no units |
 
-So the cheapest way I found to get stock is one call per shoe per store, which returns every size for $0.0024. My full run was 9,086 calls, about $22 and 2.5 hours. Skipping accessories would bring that down to 8,130 calls and about $20. The whole project cost $24.10, tests included.
+So the cheapest way I found to get stock is one call per shoe per store, which returns every size for $0.0024. My full run was 9,086 calls, about $22 and 2.5 hours. Skipping accessories would bring that down to 8,130 calls and about $20. The whole project cost $25.11, tests included.
 
 **What I'd run every day:** you don't need to count every shoe daily, because most of the stock sits in the popular ones.
 
@@ -58,6 +62,12 @@ So the cheapest way I found to get stock is one call per shoe per store, which r
 | All 1,604 | 100% | $19.51 |
 
 I'd follow the top 423 every day and do a full count once a week to pick up new shoes. That's about $75 a week instead of $137. This ranking comes from one day of stock and not from sales, so I'd refresh it after each full count.
+
+To run it, download the list from the page's Daily cost tab, then:
+
+```bash
+python3 collect.py stock --from academy-tracking-list-423-shoes.csv --budget 9.50
+```
 
 To avoid paying twice, every reply is saved, so a run that stops picks up where it left off. There's also a spending cap on each day.
 
@@ -117,6 +127,8 @@ python3 collect.py fill           # add the second list
 python3 collect.py audit          # test for hidden shoes
 python3 collect.py stock --shared 50 --own 15 --budget 3.45          # a sample first
 python3 collect.py stock --main --shared 50 --own 15 --budget 24.20  # then every main-list shoe
+python3 collect.py stock --from data/2026-12-28/stock.csv.gz --budget 24    # count the same shoes again another day
+python3 collect.py sizes --budget 1.10    # name the sizes of the 423 most-stocked shoes
 python3 check.py              # health check, safe to use during a run
 python3 collect.py hidden         # shoes nearly every other store lists
 python3 collect.py plan           # the cheaper daily count, no requests
@@ -129,6 +141,8 @@ python3 -m unittest discover tests
 | File in `data/<date>/` | What it holds |
 |---|---|
 | `listing.csv.gz`, `filled.csv.gz` | Shoes per store from the pickup list, and those added after |
+| `stock_by_size.csv.gz` | **Start here.** Everything in stock, one row per store, shoe, size, width and color |
+| `sizes.csv.gz` | The size, width and color behind each item number |
 | `stock.csv.gz` | One row per store and size: `store_units`, `ship_to_store_units`, `online_units` |
 | `hidden.csv.gz`, `hidden_stock.csv.gz` | Shoes a store doesn't list but I asked about anyway: units per shoe, then per size |
 | `overlap.csv.gz` | How many stores carry each shoe |

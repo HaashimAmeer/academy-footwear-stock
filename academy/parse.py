@@ -45,6 +45,29 @@ def page_skus(html):
     return list(found.values())
 
 
+def size_name(attributes):
+    """{"Shoe Size": "10", "Shoe Width": "D", "Color": "Black"} -> size, width, color. Missing parts are blank."""
+    clean = {k: "" if v in (None, "None") else str(v).strip() for k, v in attributes.items()}
+    return {"size": clean.get("Shoe Size") or clean.get("Size", ""), "width": clean.get("Shoe Width", ""), "color": clean.get("Color", "")}
+
+
+def product_sizes(html, product):
+    """{item_id: size, width, color} from a product page. Other products on the page are ignored."""
+    found = {}
+    for sku in page_skus(html):
+        if str(sku.get("parentPartNumber")) == str(product):
+            named = size_name({a.get("name"): a.get("value") for a in sku.get("defining_attribute") or []})
+            if any(named.values()):
+                found[str(sku["itemId"])] = named
+    return found
+
+
+def listing_sizes(html):
+    """{item_id: size, width, color} for the few versions a category page names."""
+    return {str(d["skuId"]): size_name(d["definingAttributes"]) for array in json_arrays(html, "products") for d in walk(array)
+            if d.get("skuId") and isinstance(d.get("definingAttributes"), dict) and d["definingAttributes"]}
+
+
 def listed_stores(sku, field="inventory_pick"):
     return {store_number(s) for s in sku.get(field) or []}
 

@@ -1,5 +1,6 @@
 import http.server, importlib, json, os, pathlib, sys, tempfile, threading, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from build_page import size_order
 from academy.kinds import is_shoe
 from academy import budget, client, parse
 
@@ -39,6 +40,12 @@ class Parse(unittest.TestCase):
     def test_in_store_only_stock_counts(self):
         row, = parse.store_stock({"a": item("a", "2.0", "AVAILABLE_IN_STORE", kind="LSI")})
         self.assertEqual((row["store_units"], row["ship_to_store_units"]), (2, None))
+
+    def test_sizes_sort_the_way_a_shop_would(self):
+        order = lambda name, sizes: sorted(sizes, key=size_order(name))
+        self.assertEqual(order("Nike Kids' Preschool Shoes", ["1", "13", "2.5", "10.5"]), ["10.5", "13", "1", "2.5"])
+        self.assertEqual(order("Ariat Men's Cowboy Boots", ["10", "7.5", "9"]), ["7.5", "9", "10"])
+        self.assertEqual(order("Slippers", ["X Large", "Small", "Medium (2/3)"]), ["Small", "Medium (2/3)", "X Large"])
 
     def test_accessories_are_not_shoes(self):
         for name, brand in [("Crocs Bluey Jibbitz 5-Pack", "Crocs"), ("Ariat Men's Work Crew Socks 2 Pack", "Ariat"), ("Sof Sole Boot Flat Premium Laces", "Sof Sole"), ("Powerstep Low Arch Shoe Insoles", "")]:

@@ -30,7 +30,8 @@ input[type=range]{padding:0;accent-color:var(--s1);margin-top:8px;height:28px}.c
  <h3>What this store has more of than usual</h3><div id="more"></div>
  <h3>What this store has less of than usual</h3><div id="less"></div></div>
 <div id="shoe" hidden><input id="q" type="search" placeholder="Search by name or brand" aria-label="Search shoes by name or brand">
- <div id="detail"><h2 id="fh"></h2><p class="mute" id="fs"></p><div id="fb" style="margin-top:14px"></div><p class="mute" id="fx" style="margin-top:12px"></p></div><h3 id="lh"></h3><div id="list"></div></div>
+ <div id="detail"><h2 id="fh"></h2><p class="mute" id="fs"></p><div id="fb" style="margin-top:14px"></div><p class="mute" id="fx" style="margin-top:12px"></p>
+  <div id="sized"><h3 id="zh"></h3><p class="mute" id="zs"></p><div id="zb" style="margin-top:8px"></div><button class="link" id="za">Show all stores together</button></div></div><h3 id="lh"></h3><div id="list"></div></div>
 <div id="cost" hidden><h3><label for="usd">How much would you spend per day?</label></h3><input id="usd" type="range" step="0.5">
  <h2 id="ch"></h2><p class="mute" id="cs"></p><div id="curve"></div>
  <h3>With a full count once a week</h3><p id="cw"></p>
@@ -83,12 +84,19 @@ function store(i){const r=total.filter(v=>v>total[i]).length;
  show("more",x.slice(0,3));show("less",x.slice(-3).reverse())}
 store(0);
 
-let now;
-function shoe(k){now=k;$("detail").hidden=false;const s=S[k],off=ids.filter(i=>s.u[i]===null),found=s.h.filter(h=>h[1]);$("fh").textContent=s.name;
+let now,at=null;
+function shoe(k,i=null){now=k;at=i;$("detail").hidden=false;const s=S[k],off=ids.filter(i=>s.u[i]===null),found=s.h.filter(h=>h[1]);$("fh").textContent=s.name;
  const price=!s.lo?"":` Sells for ${usd(+s.lo)}${s.hi!==s.lo?" to "+usd(+s.hi):""}.`;
  $("fs").replaceChildren((s.c?`${many(s.t,"unit")} across ${many(s.c,"store")}.`:`Listed at ${and(s.w.map(city))}, but only on Academy's second list, which is not counted here.`)+price+" ",el("a",{href:"https://www.academy.com"+s.url,target:"_blank",rel:"noopener",textContent:"See it on Academy"}));
- bars("fb",down(ids.filter(i=>s.u[i]!==null).map(i=>({name:D.stores[i].name,small:`${s.k[i]} of ${many(s.z[i],"size")}`,v:s.u[i],label:n(s.u[i]),on:true}))));
- $("fx").textContent=(s.c?"Each size and color counts as one size. ":"")+(s.c&&off.length?`Not on the main list at ${and(off.map(city))}. `:"")+found.map(h=>`We asked ${city(h[0])} directly and it had ${many(h[1],"unit")}.`).join(" ");find()}
+ bars("fb",down(ids.filter(i=>s.u[i]!==null).map(i=>({name:D.stores[i].name,small:`${s.k[i]} of ${many(s.z[i],"size")}`,v:s.u[i],label:n(s.u[i]),on:at===null||at===i,click:s.s.length?()=>shoe(k,at===i?null:i):null}))));
+ curve(s);
+ $("fx").textContent=(s.c?"Each size and color counts as one size. ":"")+(s.s.length?"Click a store to see its sizes. ":s.t?"We did not collect size names for this shoe. ":"")+(s.c&&off.length?`Not on the main list at ${and(off.map(city))}. `:"")+found.map(h=>`We asked ${city(h[0])} directly and it had ${many(h[1],"unit")}.`).join(" ");find()}
+// units by size, for every store or the one clicked
+function curve(s){$("sized").hidden=!s.s.length;if(!s.s.length)return;
+ const v=s.s.map(([z,u])=>({name:z,v:at===null?sum(u):u[at],all:sum(u)})).filter(r=>r.all),gone=v.filter(r=>!r.v).map(r=>r.name);
+ $("zh").textContent=at===null?"Units by size, all stores":`Units by size at ${city(at)}`;
+ $("zs").textContent="All colors and widths together."+(at===null?"":gone.length?` No units here in ${and(gone)}, though other stores have ${gone.length===1?"it":"them"}.`:" It has every size the other stores have.");
+ bars("zb",v.map(r=>({name:r.name,v:r.v,label:n(r.v),on:true})));$("za").hidden=at===null;$("za").onclick=()=>shoe(s.i)}
 const plain=t=>t.toLowerCase().replace(/[\u2018\u2019]/g,"'");
 S.forEach(s=>s.f=" "+plain(s.name+" "+s.brand));
 // every match, with names that have a word starting with the search first; each group keeps most units first
