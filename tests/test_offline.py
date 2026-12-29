@@ -1,5 +1,6 @@
 import http.server, importlib, json, os, pathlib, sys, tempfile, threading, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from academy.kinds import is_shoe
 from academy import budget, client, parse
 
 SKUS = [{"itemId": "1", "inventory_pick": ["33", "007"], "name": 'a "b"'}, {"itemId": "2", "inventory_pick": []}]
@@ -38,6 +39,12 @@ class Parse(unittest.TestCase):
     def test_in_store_only_stock_counts(self):
         row, = parse.store_stock({"a": item("a", "2.0", "AVAILABLE_IN_STORE", kind="LSI")})
         self.assertEqual((row["store_units"], row["ship_to_store_units"]), (2, None))
+
+    def test_accessories_are_not_shoes(self):
+        for name, brand in [("Crocs Bluey Jibbitz 5-Pack", "Crocs"), ("Ariat Men's Work Crew Socks 2 Pack", "Ariat"), ("Sof Sole Boot Flat Premium Laces", "Sof Sole"), ("Powerstep Low Arch Shoe Insoles", "")]:
+            self.assertFalse(is_shoe(name, brand), name)
+        for name, brand in [("O'Rageous Aqua Sock II Water Shoes", "O'Rageous"), ("Converse Leopard Laces High Top Shoes", "Converse"), ("Nike Adults' Zoom Rival Sprint Track Spikes", "Nike"), ("HEYDUDE Wally Stretch Sox Shoes", "HEYDUDE")]:
+            self.assertTrue(is_shoe(name, brand), name)
 
 
 class Http(unittest.TestCase):

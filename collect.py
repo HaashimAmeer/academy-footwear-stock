@@ -15,6 +15,7 @@
 --budget is the most the whole day may cost, across all commands and restarts.
 """
 import argparse, collections, concurrent.futures as cf, csv, datetime as dt, gzip, hashlib, json, random, urllib.parse
+from academy.kinds import is_shoe
 from academy.budget import WORST_CASE_USD, Budget, BudgetReached
 from academy.client import ROOT, Blocked, Client, Stop
 from academy.parse import filter_counts, listing, store_stock
@@ -333,8 +334,8 @@ class Run:
 
     # ---- offline ----
     def plan(self):
-        """What a daily count would cost if it only followed the shoes holding most of the stock."""
-        main = {(r["store_id"], r["product_id"]) for r in read(self.data / "listing.csv.gz")}
+        """What a daily count would cost if it only followed the shoes holding most of the stock. No accessories."""
+        main = {(r["store_id"], r["product_id"]) for r in read(self.data / "listing.csv.gz") if is_shoe(r["name"], r["brand"])}
         units, shops = collections.Counter(), collections.Counter(p for _, p in main)
         for r in read(self.data / "stock.csv.gz"):
             if (r["store_id"], r["product_id"]) in main:

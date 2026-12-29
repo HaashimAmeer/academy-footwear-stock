@@ -1,26 +1,26 @@
 [
  {
   "share_of_units": 0.5,
-  "shoes": 171,
-  "calls_per_day": 1642,
-  "usd_per_day": 3.94
+  "shoes": 159,
+  "calls_per_day": 1530,
+  "usd_per_day": 3.67
  },
  {
   "share_of_units": 0.8,
-  "shoes": 469,
-  "calls_per_day": 4243,
-  "usd_per_day": 10.18
+  "shoes": 423,
+  "calls_per_day": 3839,
+  "usd_per_day": 9.21
  },
  {
   "share_of_units": 0.9,
-  "shoes": 688,
-  "calls_per_day": 5827,
-  "usd_per_day": 13.98
+  "shoes": 611,
+  "calls_per_day": 5184,
+  "usd_per_day": 12.44
  },
  {
   "share_of_units": 1,
-  "shoes": 1782,
-  "calls_per_day": 9086,
-  "usd_per_day": 21.81
+  "shoes": 1604,
+  "calls_per_day": 8130,
+  "usd_per_day": 19.51
  }
 ]
